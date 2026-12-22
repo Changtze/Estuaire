@@ -1,0 +1,80 @@
+\documentclass[11pt, a4paper]{report}
+\title{Contrail impact analysis and mitigation strategies}
+
+% Page layout & navigation
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}      % Current chapter
+\fancyhead[R]{\thepage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+% Figures, heatmaps & math
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{amsmath, amssymb, bm}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+
+\chapter{Introduction}
+Global warming produced by aviation accounts for 2-3\% annual global carbon dioxide (CO$_2$) emissions but there is a significant component of non-CO$_2$ emissions which, although small in quantity, can have a drastic impact which is at least as important as the impact of CO$_2$ emissions \cite{te_contrails}. In such emissions, there are particulates and other gases like soot, sulfur- \& nitrogen-based compounds which negatively impact air quality, and contrails.
+
+Contrails are line-shaped clouds typically produced by aircraft engine exhaust; they are mainly formed of ice crystals and form in regions of the upper troposphere and lower tropopause where ambient temperatures can vary longitudinally between -40 $^{\circ}$C to -85 $^{\circ}$C \cite{wiki_contrail}. Although contrails can and do reflect sunlight away from the Earth, they can produce significant warming effects by trapping heat in the form of terrestial radiation more than they reflect solar radiation. Figure \ref{fig:contrails} shows what contrails typically look like.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.45\textwidth]{../Figures/Contrail.jpg}
+    \caption{Contrails produced by a commercial plane's engines.}
+    \label{fig:contrails}
+\end{figure}
+Generally, most contrails do not persist for long but in very cold and humid regions (such as those in the lower tropopause and upper troposphere) referred to as ice supersaturated regions (ISSR) hereafter contrails can last for much longer. Cirrus clouds are formed when these contrails diffuse in the tropopause acting as a layer of insulation, heating the Earth. Even though contrails and their effects are temporary, their impact (quantifid with an equivalent CO$_2$ amount) must not be ignored. The average warming caused by a contrail from a single flight is larger than that of its CO$_2$ emissions over a 20-year period \cite{te_contrails} but it would only be 33\% of the CO$_2$ impact over a 100-year period \cite{acp-24-6071-2024}. 
+
+In this report, a dataset consisting of 20,000 flights facilitated by Vueling is analysed and strategies to mitigate contrail impact are proposed based on the analysis. Chapter \ref{ch:data} will discuss the nature of the dataset and what research questions/hypotheses can be formed. Chapter \ref{ch:methodology} will discuss the methodology
+
+
+\chapter{Data source}
+\label{ch:data}
+\begin{itemize}
+    \item {why is it important for the airline to care about contrail impact}
+    \item {talk about the data source, where it came from, what it contains}
+    \item {weather api data that we used}
+\end{itemize}
+\subsection{Research avenues}
+\begin{itemize}
+    \item {List the research questions we explored and how we explored them}
+    \item {How these questions link to domain knowledge and our understanding of the atmosphere
+    }
+\end{itemize}
+
+
+\chapter{Methodology}
+\label{ch:methodology}
+\subsection{Data cleaning}
+\begin{itemize}
+    \item {how did we process the 20,000 flights to end up with ~19,000?}
+    \item {what features did we get rid of}
+\end{itemize}
+\subsection{Feature engineering}
+\begin{itemize}
+    \item {what features did we come up with to help our analysis? what questions do they help to answer?}
+\end{itemize}
+
+\chapter{Results}
+    \item{how do your visualisations answer the questions? what do your results suggest?}
+    
+\chapter{Mitigation strategies discussion}
+    \item{Mitigation strategies? what are you actually proposing}
+    
+
+
+\bibliographystyle{vancouver}
+\bibliography{references.bib}
+
+\end{document}
