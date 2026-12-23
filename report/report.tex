@@ -15,6 +15,7 @@
 \usepackage{graphicx}
 \usepackage{xurl}
 \usepackage{subcaption}
+\usepackage{rotating} % provides sidewaysfigure
 \usepackage{booktabs}
 \usepackage{amsmath, amssymb, bm}
 
@@ -46,29 +47,30 @@ Estuaire has kindly provided a dataset of 20,000 flights in 2023 from Vueling, a
 
 \begin{table}[htbp]
   \centering
-  \label{tab:feature_summary}
-  \begin{tabular}{@{}l l r r@{}}
+  
+  \begin{tabular}{@{}r l l r r@{}}
     \toprule
-    Feature & Data Type & Unique & NaN (\%) \\
+    Feature ID & Feature & Data Type & Unique & NaN (\%) \\
     \midrule
-    Aircraft & Categorical (nominal) & 5 & 0.00 \\
-    Engine & Categorical (nominal) & 9 & 0.00 \\
-    Role & Categorical (nominal, constant) & 1 & 0.68 \\
-    Registration & Categorical (identifier) & 126 & 0.00 \\
-    Seats & Numerical (discrete) & 5 & 0.00 \\
-    Cargo Capacity (t) & Numerical (discrete, constant) & 1 & 0.00 \\
-    Flight Number & Categorical (identifier) & 1{,}268 & 0.00 \\
-    Date & Temporal (date) & 365 & 0.00 \\
-    Take-off Time (UTC) & Temporal (timestamp) & 19{,}993 & 0.00 \\
-    Origin Airport & Categorical (nominal) & 128 & 0.00 \\
-    Destination Airport & Categorical (nominal) & 179 & 0.00 \\
-    Distance OD (km) & Numerical (continuous) & 461 & 0.01 \\
-    Distance Flown (km) & Numerical (continuous) & 19{,}329 & 3.36 \\
-    CO2 (kgCO2e) & Numerical (continuous) & 4{,}198 & 0.01 \\
-    Contrails (kgCO2e) & Numerical (continuous) & 6{,}986 & 3.36 \\
+    1 & Aircraft & Categorical (nominal) & 5 & 0.00 \\
+    2 & Engine & Categorical (nominal) & 9 & 0.00 \\
+    3 & Role & Categorical (nominal, constant) & 1 & 0.68 \\
+    4 & Registration & Categorical (identifier) & 126 & 0.00 \\
+    5 & Seats & Numerical (discrete) & 5 & 0.00 \\
+    6 & Cargo Capacity (t) & Numerical (discrete, constant) & 1 & 0.00 \\
+    7 & Flight Number & Categorical (identifier) & 1{,}268 & 0.00 \\
+    8 & Date & Temporal (date) & 365 & 0.00 \\
+    9 & Take-off Time (UTC) & Temporal (timestamp) & 19{,}993 & 0.00 \\
+    10 & Origin Airport & Categorical (nominal) & 128 & 0.00 \\
+    11 & Destination Airport & Categorical (nominal) & 179 & 0.00 \\
+    12 & Distance OD (km) & Numerical (continuous) & 461 & 0.01 \\
+    13 & Distance Flown (km) & Numerical (continuous) & 19{,}329 & 3.36 \\
+    14 & CO2 (kgCO2e) & Numerical (continuous) & 4{,}198 & 0.01 \\
+    15 & Contrails (kgCO2e) & Numerical (continuous) & 6{,}986 & 3.36 \\
     \bottomrule
   \end{tabular}
   \caption{Summary of features, data types, and missingness in \texttt{data\_challenge.csv} ($N = 20{,}000$).}
+  \label{tab:feature_summary}
 \end{table}
 
 \subsection*{Historical Weather Enrichment (\texttt{weather\_cache.csv})}
@@ -80,8 +82,7 @@ The cached table is keyed on the composite tuple \nolinkurl{drop_duplicates(subs
 
 \begin{table}[htbp]
     \centering
-    \caption{Schema and feature definitions for \texttt{weather\_cache.csv}.}
-    \label{tab:weather_cache_schema}
+
     \begin{tabular}{llp{7.5cm}}
         \toprule
         \textbf{Feature} & \textbf{Data Type} & \textbf{Description} \\
@@ -93,6 +94,8 @@ The cached table is keyed on the composite tuple \nolinkurl{drop_duplicates(subs
         \texttt{Humidity\_Pct} & \texttt{int64} / \texttt{float64} & Hourly surface relative humidity expressed as a percentage ($0$--$100\%$). \\
         \bottomrule
     \end{tabular}
+    \caption{Schema and feature definitions for \texttt{weather\_cache.csv}.}
+    \label{tab:weather_cache_schema}
 \end{table}
 
 
@@ -113,18 +116,68 @@ From looking at the features available in the weather and flight data combined w
 \chapter{Methodology}
 \label{ch:methodology}
 \subsection{Data cleaning}
-\begin{itemize}
-    \item {how did we process the 20,000 flights to end up with ~19,000?}
-    \item {what features did we get rid of}
-\end{itemize}
+The data were cleaned for missing NaN values by removing rows without any valid entry for features 13 and 15 (see Table \ref{tab:feature_summary}). An attempt was made to search through historical archives to impute missing values but these were locked behind paywalls and commercial licenses. Features 3, 4, 5, 6 and 7 were removed on the assumption that they provide little to no information relating to contrail formation and impact. The final dataset had 19329 rows and was stored as a DataFrame using the Python package \texttt{pandas}.
+
+
 \subsection{Feature engineering}
-\begin{itemize}
-    \item {what features did we come up with to help our analysis? what questions do they help to answer?}
-\end{itemize}
+Table \ref{tab:final_features} shows the final list of features which combine some of the original features and some engineered ones.
+
+\begin{table}[htbp]
+  \centering
+
+  \begin{tabular}{@{}r l@{}}
+    \toprule
+    Feature ID & Feature \\
+    \midrule
+    1 & Origin--destination distance (km) \\
+    2 & Distance flown (km) \\
+    3 & $\text{CO}_2$ emissions ($\text{kgCO}_2\text{e}$) \\
+    7 & Take-off hour (local) \\
+    8 & Month \\
+    9 & Day of year \\
+    10 & Origin temperature ($^\circ\text{C}$) \\
+    11 & Origin relative humidity (\%) \\
+    12 & Destination temperature ($^\circ\text{C}$) \\
+    13 & Destination relative humidity (\%) \\
+    14 & Mean temperature ($^\circ\text{C}$) \\
+    15 & Origin--destination temperature difference ($^\circ\text{C}$) \\
+    16 & Mean relative humidity (\%) \\
+    17 & Origin--destination humidity difference (percentage points) \\
+    18 & Aircraft type \\
+    19 & Engine model \\
+    20 & Origin airport \\
+    21 & Destination airport \\
+    \bottomrule
+  \end{tabular}
+  \caption{Final features used in modeling ($N = 19329$).}
+  \label{tab:final_features}
+\end{table}
 
 \chapter{Results}
 \label{ch:results}
-    \item{how do your visualisations answer the questions? what do your results suggest?}
+\section{Proportion of flights producing contrails categorised by local take-off hour and distance banding}
+Figure \ref{fig:contrails_heatmap} shows a heatmap of the flights having a non-zero contrail impact; each flight is categorised into a section of the heatmap depending on which decile and hourly window it is in.
+There is a significant spike in the percentage of contrail-producing flights when moving from the second smallest distance decile to the third decile. The heatmap suggests that flights surpassing a specific distance threshold are much more prone producing contrails; this lines up with expectations since flights will cruise at higher altitudes for efficiency purposes. At these higher altitudes, planes are more likely to encounter ISSRs. Generally, a larger percentage of flights within each distance decile and time window produce contrails. This is also to be expected since planes will spend more time at higher altitudes.
+
+\section{Average contrail impact categorised by local take-off hour
+and distance banding}
+Figure \ref{fig:avg_contrails_heatmap} shows a heatmap of the average contrail impact of flights which produced contrails. The flights are categorised in the exact same way as the heatmap in Figure \ref{fig:contrails_heatmap}. In earlier hours of the day, from 4am to 10am, there is generally a net cooling effect in flights that depart. This is likely because the surface temperature is lower during these hours meaning they emit relatively less longwave infrared radiation; contrails produced in these hours reflected more solar radiation than they trapped longwave infrared radiation. On the contrary, in later hours of the day we see a net warming effect. As the Earth's surface heats up from solar radiation, contrails will trap more longwave radiation than it reflects solar radiation causing a net warming effect.
+
+
+\begin{sidewaysfigure}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{../figures/Heatmap2.png}
+  \caption{Proportion of flights producing non-zero contrails (\%) by distance-flown band and local take-off hour. Parentheses show small-sample counts where applicable.}
+  \label{fig:contrails_heatmap}
+\end{sidewaysfigure}
+
+\begin{sidewaysfigure}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{../figures/Heatmap1.png}
+  \caption{Average contrail impact (tonnes of CO$_2$ equivalent / flight) by distance-flown band and local take-off hour. Parentheses show small-sample counts where applicable.}
+  \label{fig:avg_contrails_heatmap}
+\end{sidewaysfigure}
+
     
 \chapter{Mitigation strategies discussion}
 \label{ch:discussion}
