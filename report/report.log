@@ -391,11 +391,10 @@ LaTeX Font Info:    ... okay on input line 24.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package hyperref Info: Link coloring OFF on input line 24.
+(./report.out) (./report.out)
 \@outlinefile=\write3
 \openout3 = `report.out'.
 
-
-Package hyperref Warning: Rerun to get /PageLabels entry.
 
 
 f:/data-science-competitions/Estuaire/report/report.tex:24: Package cleveref Error: cleveref must be loaded after amsmath!.
@@ -426,35 +425,8 @@ LaTeX Warning: No \author given.
 
 ]
 Chapter 1.
-
-LaTeX Warning: Citation `te_contrails' on page 1 undefined on input line 29.
-
-
-LaTeX Warning: Citation `wiki_contrail' on page 1 undefined on input line 31.
-
-
-LaTeX Warning: Reference `fig:contrails' on page 1 undefined on input line 31.
-
 File: ../Figures/Contrail.jpg Graphic file (type bmp)
 <../Figures/Contrail.jpg>
-
-LaTeX Warning: Citation `te_contrails' on page 1 undefined on input line 39.
-
-
-LaTeX Warning: Citation `acp-24-6071-2024' on page 1 undefined on input line 39.
-
-
-LaTeX Warning: Reference `ch:data' on page 1 undefined on input line 41.
-
-
-LaTeX Warning: Reference `ch:methodology' on page 1 undefined on input line 41.
-
-
-LaTeX Warning: Reference `ch:results' on page 1 undefined on input line 41.
-
-
-LaTeX Warning: Reference `ch:discussion' on page 1 undefined on input line 41.
-
 [1
 
 ]
@@ -467,9 +439,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [2]
 Chapter 2.
-
-LaTeX Warning: Reference `tab:feature_summary' on page 3 undefined on input line 46.
-
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <12> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 76.
 [3
@@ -496,25 +465,10 @@ Chapter 3.
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
 (hyperref)                than one, level fixed on input line 118.
 
-
-LaTeX Warning: Reference `tab:feature_summary' on page 5 undefined on input line 119.
-
-
-LaTeX Warning: Reference `tab:final_features' on page 5 undefined on input line 123.
-
 [5
 
 ]
 Chapter 4.
-
-LaTeX Warning: Reference `fig:contrails_heatmap' on page 6 undefined on input line 159.
-
-
-LaTeX Warning: Reference `fig:avg_contrails_heatmap' on page 6 undefined on input line 164.
-
-
-LaTeX Warning: Reference `fig:contrails_heatmap' on page 6 undefined on input line 164.
-
 File: ../figures/Heatmap2.png Graphic file (type bmp)
 <../figures/Heatmap2.png>
 File: ../figures/Heatmap1.png Graphic file (type bmp)
@@ -560,29 +514,16 @@ If that doesn't work, type  X <return>  to quit.
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `report.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `report.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  8D73850673CD8C449C1003B8DF7C0145;2087.
+Package rerunfilecheck Info: File `report.out' has not changed.
+(rerunfilecheck)             Checksum: 8D73850673CD8C449C1003B8DF7C0145;2087.
  ) 
 Here is how much of TeX's memory you used:
- 13600 strings out of 467992
- 226915 string characters out of 5433178
- 639064 words of memory out of 5000000
- 42338 multiletter control sequences out of 15000+600000
+ 13610 strings out of 467992
+ 227035 string characters out of 5433178
+ 642847 words of memory out of 5000000
+ 42344 multiletter control sequences out of 15000+600000
  638084 words of font info for 92 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  72i,12n,79p,906b,452s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on report.xdv (11 pages, 115144 bytes).
+Output written on report.xdv (11 pages, 118952 bytes).

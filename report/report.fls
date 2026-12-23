@@ -120,6 +120,12 @@ INPUT report.aux
 OUTPUT report.aux
 INPUT c:/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm
+INPUT ./report.out
+INPUT ./report.out
+INPUT report.out
+INPUT report.out
+INPUT ./report.out
+INPUT ./report.out
 OUTPUT report.out
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr8.tfm
