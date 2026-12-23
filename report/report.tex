@@ -13,6 +13,7 @@
 
 % Figures, heatmaps & math
 \usepackage{graphicx}
+\usepackage{xurl}
 \usepackage{subcaption}
 \usepackage{booktabs}
 \usepackage{amsmath, amssymb, bm}
@@ -36,22 +37,77 @@ Contrails are line-shaped clouds typically produced by aircraft engine exhaust; 
 \end{figure}
 Generally, most contrails do not persist for long but in very cold and humid regions (such as those in the lower tropopause and upper troposphere) referred to as ice supersaturated regions (ISSR) hereafter contrails can last for much longer. Cirrus clouds are formed when these contrails diffuse in the tropopause acting as a layer of insulation, heating the Earth. Even though contrails and their effects are temporary, their impact (quantifid with an equivalent CO$_2$ amount) must not be ignored. The average warming caused by a contrail from a single flight is larger than that of its CO$_2$ emissions over a 20-year period \cite{te_contrails} but it would only be 33\% of the CO$_2$ impact over a 100-year period \cite{acp-24-6071-2024}. 
 
-In this report, a dataset consisting of 20,000 flights facilitated by Vueling is analysed and strategies to mitigate contrail impact are proposed based on the analysis. Chapter \ref{ch:data} will discuss the nature of the dataset and what research questions/hypotheses can be formed. Chapter \ref{ch:methodology} will discuss how the data has been cleaned and used for visualisations to answer the necessary questions.
+In this report, a dataset consisting of 20,000 flights facilitated by Vueling is analysed and strategies to mitigate contrail impact are proposed based on the analysis. Chapter \ref{ch:data} will discuss the nature of the dataset and what research questions/hypotheses can be formed. Chapter \ref{ch:methodology} will discuss how the data has been cleaned and used for visualisations to answer the necessary questions. Chapter \ref{ch:results} will explore the visualisations and results of machine learning and hypothesis testing. Chapter \ref{ch:discussion} will explore mitigation strategies to reduce the impact of contrails.
 
 
 \chapter{Data source}
 \label{ch:data}
-\begin{itemize}
-    \item {why is it important for the airline to care about contrail impact}
-    \item {talk about the data source, where it came from, what it contains}
-    \item {weather api data that we used}
-\end{itemize}
-\subsection{Research avenues}
-\begin{itemize}
-    \item {List the research questions we explored and how we explored them}
-    \item {How these questions link to domain knowledge and our understanding of the atmosphere
-    }
-\end{itemize}
+Estuaire has kindly provided a dataset of 20,000 flights in 2023 from Vueling, a Spanish low-cost airline as a comma-separated values file \texttt{data\_challenge.csv}. Table \ref{tab:feature_summary} outlines the columns and types of data provided in the CSV file.
+
+\begin{table}[htbp]
+  \centering
+  \label{tab:feature_summary}
+  \begin{tabular}{@{}l l r r@{}}
+    \toprule
+    Feature & Data Type & Unique & NaN (\%) \\
+    \midrule
+    Aircraft & Categorical (nominal) & 5 & 0.00 \\
+    Engine & Categorical (nominal) & 9 & 0.00 \\
+    Role & Categorical (nominal, constant) & 1 & 0.68 \\
+    Registration & Categorical (identifier) & 126 & 0.00 \\
+    Seats & Numerical (discrete) & 5 & 0.00 \\
+    Cargo Capacity (t) & Numerical (discrete, constant) & 1 & 0.00 \\
+    Flight Number & Categorical (identifier) & 1{,}268 & 0.00 \\
+    Date & Temporal (date) & 365 & 0.00 \\
+    Take-off Time (UTC) & Temporal (timestamp) & 19{,}993 & 0.00 \\
+    Origin Airport & Categorical (nominal) & 128 & 0.00 \\
+    Destination Airport & Categorical (nominal) & 179 & 0.00 \\
+    Distance OD (km) & Numerical (continuous) & 461 & 0.01 \\
+    Distance Flown (km) & Numerical (continuous) & 19{,}329 & 3.36 \\
+    CO2 (kgCO2e) & Numerical (continuous) & 4{,}198 & 0.01 \\
+    Contrails (kgCO2e) & Numerical (continuous) & 6{,}986 & 3.36 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Summary of features, data types, and missingness in \texttt{data\_challenge.csv} ($N = 20{,}000$).}
+\end{table}
+
+\subsection*{Historical Weather Enrichment (\texttt{weather\_cache.csv})}
+
+To evaluate whether surface meteorological conditions act as an indirect proxy for contrail formation, the flight dataset was enriched with hourly historical weather data retrieved via the \texttt{Open-Meteo} API. Because querying individual flights repeatedly would introduce redundant network requests and rate-limiting failures, weather observations were fetched once per unique airport--date pair using retry-with-backoff logic and persisted locally in \texttt{weather\_cache.csv} (1,191,360 hourly records).
+
+The cached table is keyed on the composite tuple \nolinkurl{drop_duplicates(subset=["Airport", "Weather_Date", "UTC_Hour"])}. Prior to merging with the flight metadata, duplicate keys were removed via 
+\texttt{drop\_duplicates(subset=["Airport", "Weather\_Date", "UTC\_Hour"])} to prevent many-to-many join expansion. Two sequential left joins were then performed to attach both origin and destination surface conditions (\texttt{Origin\_Temp\_C}, \texttt{Origin\_Humidity\_Pct}, \texttt{Dest\_Temp\_C}, and \texttt{Dest\_Humidity\_Pct}) aligned on the UTC take-off hour. For downstream diurnal analysis, \texttt{UTC\_Hour} was separately converted to each origin airport's local timezone (\texttt{Local\_Hour}) while retaining the UTC key for weather alignment.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Schema and feature definitions for \texttt{weather\_cache.csv}.}
+    \label{tab:weather_cache_schema}
+    \begin{tabular}{llp{7.5cm}}
+        \toprule
+        \textbf{Feature} & \textbf{Data Type} & \textbf{Description} \\
+        \midrule
+        \texttt{Airport}       & \texttt{string} (\texttt{object}) & Four-letter ICAO airport code identifying the weather station location (e.g., \texttt{BIKF}, \texttt{LEBL}). \\
+        \texttt{Weather\_Date} & \texttt{string} (\texttt{YYYY-MM-DD}) & Calendar date of the observation in UTC, used to match against the flight's \texttt{Flight\_Date}. \\
+        \texttt{UTC\_Hour}     & \texttt{int64} & UTC hour of the observation ($0$--$23$), aligned with the rounded/extracted UTC take-off hour. \\
+        \texttt{Temp\_C}       & \texttt{float64} & Hourly surface air temperature measured in degrees Celsius ($^\circ\mathrm{C}$). \\
+        \texttt{Humidity\_Pct} & \texttt{int64} / \texttt{float64} & Hourly surface relative humidity expressed as a percentage ($0$--$100\%$). \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\subsection{Research questions}
+From looking at the features available in the weather and flight data combined with domain knowledge of contrail formation, we can form several research questions which can support the creation of contrail mitigation strategies.
+\begin{enumerate}
+    \item Does the installed engine affect the formation of contrails? If so, how much?
+    \item Does the local take-off time affect contrail formation?
+    \item How much does the local climate and hemisphere-adjusted season affect contrail formation?
+    \item Does the route matter i.e. does the specific combination of origin-destination airports play a major role due to longitudinal and latitudinal trajectories?
+    \item Is there a correlation between the actual distance flown and contrail impact, given that longer flights tend to involve higher cruising altitudes?
+    \item Is there a correlation between direct CO$_2$ emissions and contrail formation?
+    \item Can surface temperature and humidity readings from historical weather data act as indirect predictors of contrail formation?
+    \item Can we use machine learning to identify significant contributors to contrail formation i.e. can we train a classifier to perform binary classification (0 = no contrails, 1 = contrails formed)?
+\end{enumerate}
 
 
 \chapter{Methodology}
@@ -67,9 +123,11 @@ In this report, a dataset consisting of 20,000 flights facilitated by Vueling is
 \end{itemize}
 
 \chapter{Results}
+\label{ch:results}
     \item{how do your visualisations answer the questions? what do your results suggest?}
     
 \chapter{Mitigation strategies discussion}
+\label{ch:discussion}
     \item{Mitigation strategies? what are you actually proposing}
     
 
