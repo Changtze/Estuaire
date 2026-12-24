@@ -102,15 +102,17 @@ The cached table is keyed on the composite tuple \nolinkurl{drop_duplicates(subs
 \subsection{Research questions}
 From looking at the features available in the weather and flight data combined with domain knowledge of contrail formation, we can form several research questions which can support the creation of contrail mitigation strategies.
 \begin{enumerate}
-    \item Does the installed engine affect the formation of contrails? If so, how much?
-    \item Does the local take-off time affect contrail formation?
+    \item How much of an effect does the installed engine have on the formation of contrails?
+    \item What effect does the local take-off time have?
     \item How much does the local climate and hemisphere-adjusted season affect contrail formation?
-    \item Does the route matter i.e. does the specific combination of origin-destination airports play a major role due to longitudinal and latitudinal trajectories?
+    % \item Does the route matter i.e. does the specific combination of origin-destination airports play a major role due to longitudinal and latitudinal trajectories?
     \item Is there a correlation between the actual distance flown and contrail impact, given that longer flights tend to involve higher cruising altitudes?
-    \item Is there a correlation between direct CO$_2$ emissions and contrail formation?
-    \item Can surface temperature and humidity readings from historical weather data act as indirect predictors of contrail formation?
-    \item Can we use machine learning to identify significant contributors to contrail formation i.e. can we train a classifier to perform binary classification (0 = no contrails, 1 = contrails formed)?
+    % \item Is there a correlation between direct CO$_2$ emissions and contrail formation?
+    % \item Can surface temperature and humidity readings from historical weather data act as indirect predictors of contrail formation?
+    \item Can we use machine learning to identify significant contributors to contrail formation i.e. can we train a classifier to perform binary classification (0 = no contrails, 1 = contrails formed)? 
 \end{enumerate}
+
+
 
 
 \chapter{Methodology}
@@ -155,13 +157,20 @@ Table \ref{tab:final_features} shows the final list of features which combine so
 
 \chapter{Results}
 \label{ch:results}
-\section{Proportion of flights producing contrails categorised by local take-off hour and distance banding}
+\subsection{Proportion of flights producing contrails categorised by local take-off hour and distance banding}
 Figure \ref{fig:contrails_heatmap} shows a heatmap of the flights having a non-zero contrail impact; each flight is categorised into a section of the heatmap depending on which decile and hourly window it is in.
 There is a significant spike in the percentage of contrail-producing flights when moving from the second smallest distance decile to the third decile. The heatmap suggests that flights surpassing a specific distance threshold are much more prone producing contrails; this lines up with expectations since flights will cruise at higher altitudes for efficiency purposes. At these higher altitudes, planes are more likely to encounter ISSRs. Generally, a larger percentage of flights within each distance decile and time window produce contrails. This is also to be expected since planes will spend more time at higher altitudes.
 
-\section{Average contrail impact categorised by local take-off hour
+\subsection{Average contrail impact categorised by local take-off hour
 and distance banding}
 Figure \ref{fig:avg_contrails_heatmap} shows a heatmap of the average contrail impact of flights which produced contrails. The flights are categorised in the exact same way as the heatmap in Figure \ref{fig:contrails_heatmap}. In earlier hours of the day, from 4am to 10am, there is generally a net cooling effect in flights that depart. This is likely because the surface temperature is lower during these hours meaning they emit relatively less longwave infrared radiation; contrails produced in these hours reflected more solar radiation than they trapped longwave infrared radiation. On the contrary, in later hours of the day we see a net warming effect. As the Earth's surface heats up from solar radiation, contrails will trap more longwave radiation than it reflects solar radiation causing a net warming effect.
+
+\subsection{Cyclical behaviour of the tropopause}
+The two lowest layers of the Earth's atmosphere are known as the troposphere (lowest) and the stratosphere. The boundary separating these layers is known as the tropopause and can be spotted by a significant change in the temperature profile. The height of the tropopause varies seasonally due to the cycle of polar and tropical air masses flowing into the upper troposphere. During winter and spring, the height of the tropopause is significantly lower because the cold polar air masses cause the tropopause to sink. This means aircraft flying during these two seasons are more likely to encounter colder ambient temperatures and ISSRs which would be a plausible explanation for a higher occurrence rate of contrail-producing flights. Figure \ref{fig:season} shows that winter (Oct - Dec) and spring (Mar - May) are the seasons with the two highest proportion of flights that produce contrails. This figure reveals that the top 5\% of flights that accounted for 84.5\% of positive contrail forcing (net warming) reveals that 70\% of these flights occurred within the months of March, April, May, October, November and December.
+
+
+\subsection{Engine efficiency and exhaust ratios}
+something something about contrail-to-CO$_2$ ratios? would replacing engines help???
 
 
 \begin{sidewaysfigure}[p]
@@ -178,10 +187,24 @@ Figure \ref{fig:avg_contrails_heatmap} shows a heatmap of the average contrail i
   \label{fig:avg_contrails_heatmap}
 \end{sidewaysfigure}
 
+
+\begin{sidewaysfigure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{../Figures/super.png}
+  \caption{Distribution of top 5\% emitters responsible for 84.5\% of net warming effects and their local takeoff hour \& month.}
+  \label{fig:season}
+
+\end{sidewaysfigure}
     
 \chapter{Mitigation strategies discussion}
 \label{ch:discussion}
-    \item{Mitigation strategies? what are you actually proposing}
+Only 967 out of 19329 flights (5\%) were needed to produce 84.5\% of the positive contrail forcing. This suggests that any operational changes need only affect a narrow tail of flights to provide substantial reductions in contrail forcing.
+
+\section{Vertical flight rerouting}
+\section{Flight rescheduling}
+\section{Sustainable aviation fuel}
+\section{Fleet reassignment}
+
     
 
 
