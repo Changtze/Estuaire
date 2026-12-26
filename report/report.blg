@@ -1,0 +1,55 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: report.aux
+The style file: vancouver.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: references.bib
+Warning--empty author and editor in te_contrails
+Warning--missing publisher in te_contrails
+Warning--empty author and editor in wiki_contrail
+Warning--missing publisher in wiki_contrail
+You've used 3 entries,
+            3507 wiz_defined-function locations,
+            708 strings with 5323 characters,
+and the built_in function-call counts, 4878 in all, are:
+= -- 563
+> -- 47
+< -- 22
++ -- 30
+- -- 10
+* -- 371
+:= -- 542
+add.period$ -- 11
+call.type$ -- 3
+change.case$ -- 2
+chr.to.int$ -- 50
+cite$ -- 7
+duplicate$ -- 442
+empty$ -- 466
+format.name$ -- 10
+if$ -- 1143
+int.to.chr$ -- 0
+int.to.str$ -- 3
+missing$ -- 29
+newline$ -- 19
+num.names$ -- 3
+pop$ -- 75
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 64
+stack$ -- 0
+substring$ -- 815
+swap$ -- 73
+text.length$ -- 8
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 4
+while$ -- 24
+width$ -- 4
+write$ -- 37
+(There were 4 warnings)
