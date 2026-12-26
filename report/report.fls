@@ -173,6 +173,9 @@ INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbsy10.tfm
 INPUT ../Figures/Contrail.jpg
 INPUT ../Figures/Contrail.jpg
 INPUT ../Figures/Contrail.jpg
+INPUT ../Figures/EngineAnalysis2.png
+INPUT ../Figures/EngineAnalysis2.png
+INPUT ../Figures/EngineAnalysis2.png
 INPUT ../Figures/Heatmap2.png
 INPUT ../Figures/Heatmap2.png
 INPUT ../Figures/Heatmap2.png

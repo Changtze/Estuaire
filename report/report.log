@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.6)  24 DEC 2026 20:01
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.6)  26 DEC 2026 21:58
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -473,16 +473,31 @@ Chapter 4.
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
 (hyperref)                than one, level fixed on input line 160.
 
-File: ../figures/Heatmap2.png Graphic file (type bmp)
-<../figures/Heatmap2.png>
+f:/data-science-competitions/Estuaire/report/report.tex:174: Misplaced alignment tab character &.
+l.174 ...tween 26.5\% to 84.9\% higher than its P&
+                                                  W GTF counterparts and bet...
+I can't figure out why you would want to use a tab mark
+here. If you just want an ampersand, the remedy is
+simple: Just type `I\&' now. But if some right brace
+up above has ended a previous alignment prematurely,
+you're probably due for more error messages, and you
+might try typing `S' now just to see what is salvageable.
+
 [6
 
 ]
+File: ../Figures/EngineAnalysis2.png Graphic file (type bmp)
+<../Figures/EngineAnalysis2.png>
+
+
+LaTeX Warning: Float too large for page by 35.8275pt on input line 182.
+
+File: ../figures/Heatmap2.png Graphic file (type bmp)
+<../figures/Heatmap2.png>
 File: ../figures/Heatmap1.png Graphic file (type bmp)
 <../figures/Heatmap1.png>
 File: ../Figures/super.png Graphic file (type bmp)
 <../Figures/super.png>
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -515,10 +530,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [10]
-Chapter 5.
-(./report.bbl [11
 
-]) [12
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[11]
+Chapter 5.
+(./report.bbl [12
+
+]) [13
 
 ] (./report.aux)
  ***********
@@ -526,15 +549,15 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 263F9870CD338451726995466CB1B448;3295.
+(rerunfilecheck)             Checksum: 6F4DEBE4B9EFA530A985D6E98806AF09;3241.
  ) 
 Here is how much of TeX's memory you used:
- 13624 strings out of 467992
- 227315 string characters out of 5433178
- 644298 words of memory out of 5000000
- 42357 multiletter control sequences out of 15000+600000
+ 13637 strings out of 467992
+ 227710 string characters out of 5433178
+ 644901 words of memory out of 5000000
+ 42369 multiletter control sequences out of 15000+600000
  638084 words of font info for 92 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  72i,12n,79p,1205b,452s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on report.xdv (13 pages, 134520 bytes).
+Output written on report.xdv (14 pages, 146944 bytes).

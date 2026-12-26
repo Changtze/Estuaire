@@ -1,19 +1,20 @@
 # Fdb version 4
-["bibtex report"] 1798142488.96025 "report.aux" "report.bbl" "report" 1798142492.26963 0
+["bibtex report"] 1798322316.27966 "report.aux" "report.bbl" "report" 1798322325.81911 0
   "./references.bib" 1798139093 1406 e12af46cdefb52767d077d6bb075d7fd ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/vancouver/vancouver.bst" 1778088692 40624 ac6ae80a2b874e3abad2798e8fbde6a2 ""
-  "report.aux" 1798142490 6700 3b25d032043193ddc6b8016364cf0a2b "xelatex"
+  "report.aux" 1798322323 8091 043b303d3fc06cf67ef38983d515366f "xelatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["xdvipdfmx"] 1798142491.03345 "report.xdv" "report.pdf" "report" 1798142492.27677 0
-  "report.xdv" 1798142490 134520 28d0c19b2449b5be64ba7b95184708e1 "xelatex"
+["xdvipdfmx"] 1798322324.07482 "report.xdv" "report.pdf" "report" 1798322325.82633 0
+  "report.xdv" 1798322323 146944 ce0548c9acc733a67b4af2efb7a7a121 "xelatex"
   (generated)
   "report.pdf"
   (rewritten before read)
-["xelatex"] 1798142489.2867 "f:/data-science-competitions/Estuaire/report/report.tex" "report.xdv" "report" 1798142492.27014 2
+["xelatex"] 1798322322.41913 "f:/data-science-competitions/Estuaire/report/report.tex" "report.xdv" "report" 1798322325.81992 2
   "../Figures/Contrail.jpg" 1797982042 48025 ed049cce7e38a0dad1a9b9774fa3f18f ""
+  "../Figures/EngineAnalysis2.png" 1798322136 229487 629966f8ca7bdf83c5ba0d36bfa19a36 ""
   "../Figures/Heatmap1.png" 1798060514 173632 629d855aad73ac04a74e9419157c35cf ""
   "../Figures/Heatmap2.png" 1797349225 208395 e3be900d7930694a000c8c48e073b2b1 ""
   "../Figures/super.png" 1798140090 59172 d8b64b9c6714294c373f63245961bd9f ""
@@ -106,11 +107,11 @@
   "c:/texlive/2026/texmf-dist/web2c/texmf.cnf" 1778085136 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "c:/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1778089093 5955157 82bfc49000483ed201da08f62b97d8cb ""
   "c:/texlive/2026/texmf.cnf" 1778675500 713 e69b156964470283e0530f5060668171 ""
-  "f:/data-science-competitions/Estuaire/report/report.tex" 1798142478 15389 4caf28be69817a328f100b074e343a00 ""
-  "report.aux" 1798142490 6700 3b25d032043193ddc6b8016364cf0a2b "xelatex"
-  "report.bbl" 1798142489 738 be64229a62520366fbff6d4f92057d38 "bibtex report"
-  "report.out" 1798142490 3295 263f9870cd338451726995466cb1b448 "xelatex"
-  "report.tex" 1798142478 15389 4caf28be69817a328f100b074e343a00 ""
+  "f:/data-science-competitions/Estuaire/report/report.tex" 1798322313 16903 67c01d8284587c6320b850ab746663fa ""
+  "report.aux" 1798322323 8091 043b303d3fc06cf67ef38983d515366f "xelatex"
+  "report.bbl" 1798322316 738 be64229a62520366fbff6d4f92057d38 "bibtex report"
+  "report.out" 1798322323 3241 6f4debe4b9efa530a985d6e98806af09 "xelatex"
+  "report.tex" 1798322313 16903 67c01d8284587c6320b850ab746663fa ""
   (generated)
   "report.aux"
   "report.log"
