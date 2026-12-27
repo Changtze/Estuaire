@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.6)  27 DEC 2026 19:39
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.6)  27 DEC 2026 22:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -549,11 +549,19 @@ up above has ended a previous alignment prematurely,
 you're probably due for more error messages, and you
 might try typing `S' now just to see what is salvageable.
 
-File: ../Figures/TropopauseHeight.png Graphic file (type bmp)
-<../Figures/TropopauseHeight.png>
+File: ../Figures/dynamical_tropopause_height_2025_2026_overlay.png Graphic file (type bmp)
+<../Figures/dynamical_tropopause_height_2025_2026_overlay.png>
 (./report.bbl [12
 
-]) [13
+]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[13]) [14
 
 ] (./report.aux)
  ***********
@@ -561,15 +569,15 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 0E27D28467C7A8696FA73B3C586D6A62;3427.
+(rerunfilecheck)             Checksum: 5A09B6778DF8A57EBA7031FB5A50AF86;3274.
  ) 
 Here is how much of TeX's memory you used:
- 13646 strings out of 467992
- 228026 string characters out of 5433178
- 645098 words of memory out of 5000000
- 42377 multiletter control sequences out of 15000+600000
+ 13649 strings out of 467992
+ 228345 string characters out of 5433178
+ 645075 words of memory out of 5000000
+ 42380 multiletter control sequences out of 15000+600000
  638084 words of font info for 92 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  72i,12n,79p,1205b,452s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on report.xdv (14 pages, 154020 bytes).
+Output written on report.xdv (15 pages, 159920 bytes).

@@ -214,18 +214,21 @@ For short flights travelling less than 600 km, flights using IAE V2500 engines c
 
 
 \section{Vertical flight rerouting}
-Given the seasonal effect on the height of the tropopause (and therefore the height of ISSRs), adjusting the operating altitude for flights travelling greater than 600 km is likely to increase the fuel burn cost but is offset by a greater amount in the contrail production mitigated.
+Given the seasonal effect on the height of the tropopause (and therefore the height of ISSRs), adjusting the operating altitude for flights travelling greater than 600 km is likely to increase the fuel burn cost but is offset by a greater amount in the contrail production mitigated. Due to the availability of data, there is uncertainty in the altitude change that should be applied to avoid colder parts of the tropopause. With this in mind, Figure \ref{fig:tropopause_height} shows single-day dynamical tropopause height for 6 months, October to March. A typical cruising altitude of a flight from Gatwick (LGW)airport to Toulouse airport (TLS) is \~11.58 km so lowering alititude will increase temperature by (INSERT TEMPERATURE CHANGE HERE). The increase in CO$_2$ emissions (from increased fuel usage at lower altitudes) is on the order of (CALCULATE NUMBER).
+
+% to-do: atmosphere model and find temperature gradient
 % to-do: calculate roughly how much extra fuel would've been burnt if a plane flew lower
 % to-do: get tropopause height chart between Spain and North Africa
 
-\begin{figure}[h]
+\begin{figure}[ht!]
   \centering
-  \includegraphics[width=\textwidth]{../Figures/TropopauseHeight.png}
-  \caption{Graph of the tropopause height at $0^\circ$ longitude}
+  \includegraphics[width=0.8\textwidth]{../Figures/dynamical_tropopause_height_2025_2026_overlay.png}
+  \caption{Dynamical tropopause height between $-0.5^\circ \text{W} - 0.5^\circ$E longitude}
+  \label{fig:tropopause_height}
 
 \end{figure}
 \section{Sustainable aviation fuel}
-\section{Engine replacements}
+
 
     
 
