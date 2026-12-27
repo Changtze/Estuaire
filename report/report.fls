@@ -185,6 +185,9 @@ INPUT ../Figures/Heatmap1.png
 INPUT ../Figures/super.png
 INPUT ../Figures/super.png
 INPUT ../Figures/super.png
+INPUT ../Figures/TropopauseHeight.png
+INPUT ../Figures/TropopauseHeight.png
+INPUT ../Figures/TropopauseHeight.png
 INPUT ./report.bbl
 INPUT ./report.bbl
 INPUT report.bbl
