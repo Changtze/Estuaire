@@ -185,9 +185,9 @@ INPUT ../Figures/Heatmap1.png
 INPUT ../Figures/super.png
 INPUT ../Figures/super.png
 INPUT ../Figures/super.png
-INPUT ../Figures/dynamical_tropopause_height_2025_2026_overlay.png
-INPUT ../Figures/dynamical_tropopause_height_2025_2026_overlay.png
-INPUT ../Figures/dynamical_tropopause_height_2025_2026_overlay.png
+INPUT ../Figures/WMO1.png
+INPUT ../Figures/WMO1.png
+INPUT ../Figures/WMO1.png
 INPUT ./report.bbl
 INPUT ./report.bbl
 INPUT report.bbl

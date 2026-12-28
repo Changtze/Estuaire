@@ -171,7 +171,7 @@ The two lowest layers of the Earth's atmosphere are known as the troposphere (lo
 
 \subsection{Engine efficiency and exhaust ratios}
 \label{section:engine_family}
-Of the top 967 flights, contrail forcing values ranged from 93 to 3300 tCO$_2$e across flight distances of 515 - 4151 km respectively. Figure \ref{fig:engine_mix} shows that the IAE V2500 family of engines had a mean contrail forcing value (by season) between 26.5\% to 84.9\% higher than its P&W GTF counterparts and between 42.3\% to 135.8\% higher than its CFM56-5B counterparts. It was previously established that departure windows play a significant role in net warming or net cooling effects; given that the departure windows between the families is quite evenly distributed (with a maximum difference of 7.4\%) it is safe to conclude that the IAE V2500 family of engines consistently has a larger contrail forcing impact than the other two families.
+Of the top 967 flights, contrail forcing values ranged from 93 to 3300 tCO$_2$e across flight distances of 515 - 4151 km respectively. Figure \ref{fig:engine_mix} shows that the IAE V2500 family of engines had a mean contrail forcing value (by season) between 26.5\% to 84.9\% higher than its P\&W GTF counterparts and between 42.3\% to 135.8\% higher than its CFM56-5B counterparts. It was previously established that departure windows play a significant role in net warming or net cooling effects; given that the departure windows between the families is quite evenly distributed (with a maximum difference of 7.4\%) it is safe to conclude that the IAE V2500 family of engines consistently has a larger contrail forcing impact than the other two families.
 
 \begin{figure}[ht]
   \centering
@@ -209,25 +209,32 @@ Of the top 967 flights, contrail forcing values ranged from 93 to 3300 tCO$_2$e 
 \label{ch:discussion}
 Only 967 out of 19329 flights (5\%) were needed to produce 84.5\% of the positive contrail forcing. This suggests that any operational changes need only affect a narrow tail of flights to provide substantial reductions in contrail forcing.
 \section{Flight rescheduling based on engine family}
-Based on the analysis in Section \ref{section:engine_family}, it would be beneficial to reallocate flights using engines in the IAE V2500 family away from evening/dusk hours (16:00 to 20:00 UTC) to morning or midday departure windows. These reallocated flights would replace flights primarily using CFM56-5B engines and secondarily P&W GTF engines.
+Based on the analysis in Section \ref{section:engine_family}, it would be beneficial to reallocate flights using engines in the IAE V2500 family away from evening/dusk hours (16:00 to 20:00 UTC) to morning or midday departure windows. These reallocated flights would replace flights primarily using CFM56-5B engines and secondarily P\&W GTF engines.
 For short flights travelling less than 600 km, flights using IAE V2500 engines can be reassigned here too.
 
 
 \section{Vertical flight rerouting}
-Given the seasonal effect on the height of the tropopause (and therefore the height of ISSRs), adjusting the operating altitude for flights travelling greater than 600 km is likely to increase the fuel burn cost but is offset by a greater amount in the contrail production mitigated. Due to the availability of data, there is uncertainty in the altitude change that should be applied to avoid colder parts of the tropopause. With this in mind, Figure \ref{fig:tropopause_height} shows single-day dynamical tropopause height for 6 months, October to March. A typical cruising altitude of a flight from Gatwick (LGW)airport to Toulouse airport (TLS) is \~11.58 km so lowering alititude will increase temperature by (INSERT TEMPERATURE CHANGE HERE). The increase in CO$_2$ emissions (from increased fuel usage at lower altitudes) is on the order of (CALCULATE NUMBER).
+Given the seasonal effect on the height of the tropopause (and therefore the height of ISSRs), adjusting the operating altitude for flights travelling greater than 600 km is likely to increase the fuel burn cost but is offset by a greater amount in the contrail production mitigated. Due to the availability of data, there is uncertainty in the altitude change that should be applied to avoid colder parts of the tropopause. With this in mind, Figure \ref{fig:tropopause_height} shows the monthly mean World Meteorological Organisation (WMO) 1st tropopause height for 6 months, October to March. The WMO 1st height is the lowest altitude at which atmospheric cooling slows down enough to mark the thermal boundary between the troposphere and the stratosphere. A typical cruising altitude of a flight from Gatwick (LGW) airport to Toulouse airport (TLS) is 38,000 ft (~11.58 km); at this altitude the typical fuel flow is 3,321 kg/hour. Looking at Figure \ref{fig:tropopause_height}, from November to March the mean tropopause height is at or below 11.58km, coming to a miniumm of ~10 km or ~33,000 ft. Operationally it would be appropriate to alter cruising altitudes by $\pm 2000$ ft.
+\subsection{Increased fuel usage}
+The standard Jet-A emission factor is approximately 3.16 kg CO$_2$/kg fuel. Consider the example of an A321 with a mass of 83000 kg travelling at Mach 0.78 at a flight level FL380 (38,000 ft). According to the OpenAP open aircraft reference model \cite{openap} the fuel flow is 3,321 kg/hour during steady level cruise. Then, a basic calculation for the CO$_2$ emitted per hour is given by 3,321 $\times$ 3.16 $ = 10494 $kgCO$_2$/hour.
+
+The increase in CO$_2$ emissions, using the same model but at a flight level FL360 results in a fuel flow of 3,325 kg/hour. This gives an emission rate of 10507 kgCO$_2$/hour, only 0.1\% higher. At FL340, the emission rate figure rises to 10573.36, which is 0.756\% higher. This calculation does ignore factors including different stages of flight (landing, takeoff, climb) and fixed Mach number but as the majority of the flight is spent cruising, this is during which most fuel is consumed.
 
 % to-do: atmosphere model and find temperature gradient
 % to-do: calculate roughly how much extra fuel would've been burnt if a plane flew lower
 % to-do: get tropopause height chart between Spain and North Africa
 
-\begin{figure}[ht!]
+\begin{figure}[h]
   \centering
-  \includegraphics[width=0.8\textwidth]{../Figures/dynamical_tropopause_height_2025_2026_overlay.png}
-  \caption{Dynamical tropopause height between $-0.5^\circ \text{W} - 0.5^\circ$E longitude}
+  \includegraphics[width=\textwidth]{../Figures/WMO1.png}
+  \caption{WMO 1st tropopause mean height between $0.5^\circ \text{W} - 0.5^\circ$E longitude}
   \label{fig:tropopause_height}
 
 \end{figure}
 \section{Sustainable aviation fuel}
+An alternative solution is to switch to sustasinable aviation fuel (SAF). Märkl et. al \cite{saf} shows that powering aircraft with 100\% SAF reduces ice crystals in contrails. The measured reduction of 35\% in soot particle numbers from 100\% SAF combustion compared to Jet A-1 in cruise conditions reduced the apparent ice emission indices by 56\%.
+
+Operationally, SAFs can be used on flights which are most at risk of significant radiative contrail forcing such as those taking place during winter months in hours of the afternoon to early evenings. This is because SAFs generally have higher production costs, lower energy densities and limited supply. It is unlikely to be a strong long-term solution to reducing contrail forcing effects; they also carry similar non-C$O_2$ emissions as conventional jet fuel.
 
 
     
